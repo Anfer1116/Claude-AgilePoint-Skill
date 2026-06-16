@@ -25,6 +25,23 @@ import-json 生成器新增/修正（細節見 `agilepoint-eform-import-json/CHA
 
 ---
 
+## 取得專案
+
+### 方式 A：git clone（建議）
+```bash
+git clone git@github.com:Anfer1116/Claude-AgilePoint-Skill.git
+cd Claude-AgilePoint-Skill
+```
+> 若沒有設定 SSH 金鑰，改用 HTTPS：
+> `git clone https://github.com/Anfer1116/Claude-AgilePoint-Skill.git`
+
+### 方式 B：下載 ZIP
+GitHub 頁面 → **Code → Download ZIP**，解壓後即得下方安裝步驟所需的兩個資料夾與 `.skill` 檔。
+
+取得後，依下方選擇 Claude Chat 或 Claude Code 的安裝方式。
+
+---
+
 ## 安裝：Claude Chat（claude.ai）
 
 Skill 以資料夾（含 `SKILL.md`）為單位，上傳時用 **zip**。本包已附 `.skill`（即 zip）：
