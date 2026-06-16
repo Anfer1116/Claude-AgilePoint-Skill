@@ -4,7 +4,7 @@ AgilePoint eFormを設計・生成する際は、DataNameを含む命名に以�
 
 - `AgilePoint_Japan_Naming_Standards_v1.1.xlsx`: DataName等の命名規則
 - `AgilePoint_Japan_eForm_Standards_v1.1.docx`: eForm設計標準
-- `経費精算_eForm設計書_レイアウト例.xlsx`: 読みやすさとシート構成の参照例。DataNameは必ずv1.1規則で再検証する
+- `eForm_design_book_layout_sample.xlsx`（経費精算 レイアウト例）: 読みやすさとシート構成の参照例。DataNameは必ずv1.1規則で再検証する
 
 規則間に差異がある場合は、対象を直接定義している資料を優先する。DataNameについては、Excelの命名規則を優先する。
 

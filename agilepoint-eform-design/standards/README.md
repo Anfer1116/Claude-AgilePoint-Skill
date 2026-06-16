@@ -4,7 +4,7 @@
 
 - `AgilePoint_Naming_Standards_v1.1.xlsx`：DataName 等命名規則
 - `AgilePoint_eForm_Standards_v1.1.docx`：eForm 設計標準
-- `經費核銷_eForm設計書_版面範例.xlsx`：可讀性與分頁構成的參考範例。DataName 務必以 v1.1 規則重新驗證
+- `eForm_design_book_layout_sample.xlsx`（經費核銷 版面範例）：可讀性與分頁構成的參考範例。DataName 務必以 v1.1 規則重新驗證
 
 規則間有差異時，以直接定義該對象的資料為優先。DataName 以 Excel 的命名規則為優先。
 
