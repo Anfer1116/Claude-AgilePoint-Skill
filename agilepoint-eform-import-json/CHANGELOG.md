@@ -3,12 +3,12 @@
 ## 2026-06-15
 
 ### 文件
-- **SKILL.md / Workflow**：將命名規範檔列為明確前置條件。需放在工作目錄的 `standards/AgilePoint_Japan_Naming_Standards_v1.1.xlsx`；程式會自動掃描工作目錄與設計書各層上層目錄下的 `standards/`，找不到就不生成。
+- **SKILL.md / Workflow**：將命名規範檔列為明確前置條件。需放在工作目錄的 `standards/AgilePoint_Naming_Standards_v1.1.xlsx`；程式會自動掃描工作目錄與設計書各層上層目錄下的 `standards/`，找不到就不生成。
 - **SKILL.md / Workflow**：新增安裝相依套件步驟（`python3 -m pip install -r scripts/requirements.txt`，Windows 用 `python -m pip ...`）。
 - **SKILL.md / 執行範例**：原 PowerShell 寫法在 macOS/zsh 無法執行。改為同時提供 macOS/Linux（bash/zsh）與 Windows（PowerShell）兩種版本；修正範例檔名為實際資產 `assets/eFormTemplate.base64.json` 與規定的 `<表單名>_eForm設計書.xlsx`；移除 `--naming-standard`（改由自動掃描），並註明其他位置才需明確指定。
 
 ### 程式
-- **打包可攜性**：`scripts/naming_validator.py` 的 `find_naming_standard` 新增「腳本相對路徑」候選（`scripts/../standards/AgilePoint_Japan_Naming_Standards_v1.1.xlsx`），讓打包後的 skill 不論 cwd（Claude Chat / Claude Code、macOS / Windows）都能找到隨附命名標準。明確 `--naming-standard` 與工作目錄/設計書上層的 `standards/` 仍優先。
+- **打包可攜性**：`scripts/naming_validator.py` 的 `find_naming_standard` 新增「腳本相對路徑」候選（`scripts/../standards/AgilePoint_Naming_Standards_v1.1.xlsx`），讓打包後的 skill 不論 cwd（Claude Chat / Claude Code、macOS / Windows）都能找到隨附命名標準。明確 `--naming-standard` 與工作目錄/設計書上層的 `standards/` 仍優先。
 - **eForm JavaScript 注入（新功能）**：範本 `agileForm.formJS` 與 formCSS 同為 `//EOL` 格式。新增讀取「eForm JavaScript」分頁（分頁名含 `javascript`）並比照 CSS 合併注入 `formJS`。
   - `scripts/eform_generator.py`：抽出 `_apply_form_block()`，`_apply_form_css` / 新增 `_apply_form_js` 共用；`generate()` 新增 `form_js` 參數。
   - `scripts/design_reader.py`：新增 `read_form_js()`。

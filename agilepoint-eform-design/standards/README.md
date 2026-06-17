@@ -1,4 +1,4 @@
-# AgilePoint Japan eForm Standards
+# AgilePoint eForm Standards
 
 設計、生成 AgilePoint eForm 時，包含 DataName 在內的命名一律套用以下規則。
 

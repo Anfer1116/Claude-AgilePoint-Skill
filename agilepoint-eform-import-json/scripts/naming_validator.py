@@ -20,7 +20,7 @@ GRID_NAME = re.compile(r"^dg_[A-Za-z][A-Za-z0-9_]*$")
 GRID_COLUMN = re.compile(r"^DG[A-Z]{2,}[A-Za-z0-9]+$")
 
 
-NAMING_STANDARD_FILENAME = "AgilePoint_Japan_Naming_Standards_v1.1.xlsx"
+NAMING_STANDARD_FILENAME = "AgilePoint_Naming_Standards_v1.1.xlsx"
 
 
 def find_naming_standard(explicit_path, spec_path):
@@ -53,7 +53,7 @@ def validate_data_names(items, standard_path):
     errors = []
     warnings = []
     if not standard_path:
-        return ["AgilePoint Japan naming standard was not found. Specify --naming-standard."], warnings
+        return ["AgilePoint naming standard was not found. Specify --naming-standard."], warnings
 
     reserved = _reserved_names(standard_path)
     item_by_name = {item.data_name: item for item in items}

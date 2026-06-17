@@ -1,6 +1,6 @@
 ---
 name: agilepoint-eform-import-json
-description: 以 AgilePoint NX eForm Designer 匯出的 Base64 JSON 作為 Control Library，依據畫面模擬 HTML 與項目定義 Excel（eForm 設計書），產生可匯入的 Base64 JSON、Decoded JSON 與生成記錄。用於 AgilePoint Japan 的 DataName 命名規則驗證、AgilePoint eForm JSON 生成、範本 Control 複製、Section、Required、1～10 欄配置、選項、AutoIncrement、Modern SubForm、DataGrid、Control Property 套用等需求。
+description: 以 AgilePoint NX eForm Designer 匯出的 Base64 JSON 作為 Control Library，依據畫面模擬 HTML 與項目定義 Excel（eForm 設計書），產生可匯入的 Base64 JSON、Decoded JSON 與生成記錄。用於 AgilePoint 的 DataName 命名規則驗證、AgilePoint eForm JSON 生成、範本 Control 複製、Section、Required、1～10 欄配置、選項、AutoIncrement、Modern SubForm、DataGrid、Control Property 套用等需求。
 ---
 
 # AgilePoint eForm Import JSON Generator
@@ -9,7 +9,7 @@ description: 以 AgilePoint NX eForm Designer 匯出的 Base64 JSON 作為 Contr
 
 ## Workflow
 
-1. 確認輸入的 Base64 範本 JSON、HTML 模擬畫面、Excel eForm 設計書。新檔名一律使用 `<表單名>_eForm設計書.xlsx`。並確認命名規範檔已放在工作目錄的 `standards/` 子資料夾（`<工作目錄>/standards/AgilePoint_Japan_Naming_Standards_v1.1.xlsx`）；程式會自動掃描工作目錄與設計書各層上層目錄下的 `standards/`，找不到就不會生成。
+1. 確認輸入的 Base64 範本 JSON、HTML 模擬畫面、Excel eForm 設計書。新檔名一律使用 `<表單名>_eForm設計書.xlsx`。並確認命名規範檔已放在工作目錄的 `standards/` 子資料夾（`<工作目錄>/standards/AgilePoint_Naming_Standards_v1.1.xlsx`）；程式會自動掃描工作目錄與設計書各層上層目錄下的 `standards/`，找不到就不會生成。
 2. 安裝相依套件 `python3 -m pip install -r scripts/requirements.txt`（Windows 用 `python -m pip ...`；讀取 Excel 需要 `openpyxl`），再執行 `scripts/main.py`。
 3. 檢查生成記錄中的 `warnings` 與 `validation.errors`。
 4. 僅在 `validation.valid` 為 `true` 時才交付可匯入的 Base64 JSON。
@@ -49,7 +49,7 @@ python scripts\main.py `
 - DataGrid 由範本的 `DataGrid1` / `KendoGrid` 複製而來。
 - 維持既有 Control 的 `settings.en.properties.Property`，僅變更既有 Property 的 `DefaultValue` 與 Options。
 - `fields[n].id`、`name`、`FieldId`、`System_ID`、`DataName` 每次都要保持唯一。
-- 生成前先以 AgilePoint Japan 命名規則驗證 DataName，只要有 1 筆違規就不生成 Import JSON。優先採用工作區的 `standards/AgilePoint_Japan_Naming_Standards_v1.1.xlsx`，亦可用 `--naming-standard` 明確指定。Heading 必須用 `hdr_`、PlainText 用 `lbl_`、Button 用 `btn_`、RawHtml 用 `html_`；`sec_` 只用於實際的 eForm Section。
+- 生成前先以 AgilePoint 命名規則驗證 DataName，只要有 1 筆違規就不生成 Import JSON。優先採用工作區的 `standards/AgilePoint_Naming_Standards_v1.1.xlsx`，亦可用 `--naming-standard` 明確指定。Heading 必須用 `hdr_`、PlainText 用 `lbl_`、Button 用 `btn_`、RawHtml 用 `html_`；`sec_` 只用於實際的 eForm Section。
 - `Reserved Names` 是 AgilePoint 系統變數，不可作為畫面 Control 的 DataName。起票者（建立者）顯示用的 TextBox 採用 `s_Initiator_Name`；若要初始顯示登入使用者的全名，設定 `FieldText=${UserFullName}`。不可使用 `${Initiator}`。
 - 將匯出格式的 `fields[n].*` 鍵以連續的 `n` 重新建構。
 - 務必驗證 Section ID 與 `sequence.pc.wizardId` 的一致性。

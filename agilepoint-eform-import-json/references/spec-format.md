@@ -34,7 +34,7 @@ Optional aliases `Parent`, `ParentDataName`, and `Container` are supported and t
 
 ## DataName validation
 
-Read `standards/AgilePoint_Japan_Naming_Standards_v1.1.xlsx` and `standards/AgilePoint_Japan_eForm_Standards_v1.1.docx` from the workspace. The generator accepts `--naming-standard <xlsx>` and otherwise searches the current workspace and the eForm settings workbook's ancestor directories.
+Read `standards/AgilePoint_Naming_Standards_v1.1.xlsx` and `standards/AgilePoint_eForm_Standards_v1.1.docx` from the workspace. The generator accepts `--naming-standard <xlsx>` and otherwise searches the current workspace and the eForm settings workbook's ancestor directories.
 
 - Top-level field: `[datatype]_[field]`.
 - Actual eForm Section identifiers use `sec_[name]`; Heading controls use `hdr_[name]` and must never use `sec_`.
